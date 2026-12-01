@@ -1,4 +1,4 @@
-# Calorie Tracker
+# Calorie Tracker (v2)
 
 A plain HTML/CSS/JS calorie counter. No build step, no dependencies.
 
@@ -7,19 +7,22 @@ A plain HTML/CSS/JS calorie counter. No build step, no dependencies.
 2. Repo → Settings → Pages → Source: "Deploy from a branch" → `main` / `(root)`.
 3. Open `https://<you>.github.io/<repo>/` in Safari → Share → **Add to Home Screen**.
 
-## How the "database" works
-GitHub Pages is static, so a page can't write back to the repo. Instead:
-- `data/meals.csv` is the **starter database**. On first launch it is copied into the phone's storage.
-- After that, meals, daily logs and body settings live in `localStorage` on the device.
-- To change the repo CSV: edit meals in the app → Body → *Export meals CSV* → paste into `data/meals.csv` and commit.
-- To pull the repo CSV into the app: Body → *Reload meals from repo*.
-- Use *Backup everything* occasionally. Note the Home Screen app and Safari have **separate** storage.
+## Accounts and the "database"
+GitHub Pages is static, so the page can't write back to the repo. Instead:
+- Each person creates an account in the app (username + password; salted PBKDF2-SHA256 hash, never the password itself). Accounts and data live in that phone's `localStorage`, separately per account.
+- `data/meals.csv` is the **starter** meal list for new accounts.
+- `data/meals/<username>.csv` is an optional **per-user** meal list in the repo (public). It is used when that account is created and by Body → *Reload meals from repo*.
+- To publish a user's meals: they use Body → *Export meals CSV*, you commit the text as `data/meals/<username>.csv`.
+- *Backup everything* / *Restore backup* only touch the logged-in account. Note the Home Screen app and Safari have **separate** storage.
+- Language (English / Russian) is switched on the login screen or in the Body tab.
 
 ### CSV format
 `name,calories,protein,carbs,fats,ingredients,instructions`
 - `carbs`, `fats`, `instructions` may be blank.
 - `ingredients` is `Name:grams;Name:grams` (e.g. `Chicken breast:200;Rice:250`).
 - Calories/protein/carbs/fats are per serving. Quote any field that contains commas or line breaks.
+
+See `UPDATING.md` for how to upgrade from v1, migrate existing data, and roll back.
 
 ## Targets and colours
 - Maintenance = Mifflin-St Jeor BMR (height, weight, age, sex) × activity.
